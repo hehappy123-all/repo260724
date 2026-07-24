@@ -31,8 +31,8 @@ correct_count = 0
 
 for idx, quiz in enumerate(selected_quizzes, 1):
     print(f"\n[문제 {idx}] {quiz['question']}")
-
     user_answer = input("정답 입력 : ").strip().lower()
+
     if user_answer == quiz['answer'].lower():
         print("정답입니다!")
         correct_count += 1
@@ -45,9 +45,6 @@ print(f"🎯 게임 종료! 총 3문제 중 {correct_count}문제를 맞추셨�
 print(f"🏅 당신의 최종 등급은 [{grade}] 입니다.")
 print("------------------------------------------")
 
-
-
-
-
-
-
+from game.loop import run_loop
+if __name__ == "__main__":
+    run_loop(run_quiz)
